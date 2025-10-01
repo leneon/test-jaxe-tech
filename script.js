@@ -1,8 +1,9 @@
-// =========================
-// Script principal du site
-// =========================
+//
+// Script principal pour JAXE TECH
+// Tous les scripts pour index.html
+//
 
-// Menu mobile : ouverture/fermeture
+// Navigation mobile (menu burger)
 const burger = document.getElementById('burger');
 const navMenu = document.getElementById('navMenu');
 const navLinks = document.querySelectorAll('.nav-link');
@@ -17,7 +18,7 @@ navLinks.forEach(link => {
     });
 });
 
-// Effet de scroll sur la barre de navigation
+// Effet de scroll sur la navbar
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
@@ -31,21 +32,25 @@ window.addEventListener('scroll', () => {
 const contactForm = document.getElementById('contactForm');
 contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    
     const formData = {
         name: document.getElementById('name').value,
         email: document.getElementById('email').value,
         message: document.getElementById('message').value,
         date: new Date().toISOString()
     };
-    // Stocker en mémoire (en production, cela serait envoyé au backend)
-    console.log('Formulaire soumis :', formData);
-    // Afficher un message de succès
+
+    // Stockage en mémoire (en production, envoi au backend)
+    console.log('Formulaire envoyé :', formData);
+    
+    // Message de succès
     alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
-    // Réinitialiser le formulaire
+    
+    // Réinitialisation du formulaire
     contactForm.reset();
 });
 
-// Amélioration du scroll fluide
+// Défilement fluide (smooth scroll)
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -65,6 +70,7 @@ const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
 };
+
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -73,7 +79,9 @@ const observer = new IntersectionObserver((entries) => {
         }
     });
 }, observerOptions);
-// Observer les éléments pour l'animation
+
+// Observer les éléments à animer
+// (cartes services, étapes, avantages)
 document.querySelectorAll('.service-card, .step, .avantage-card').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
